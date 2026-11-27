@@ -1,0 +1,9 @@
+sample_models/
+backend/.venv/
+frontend/node_modules/
+frontend/dist/
+.git/
+*.pt
+*.pth
+*.gguf
+*.safetensors

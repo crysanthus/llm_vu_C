@@ -1,0 +1,30 @@
+# Ignore all model weights and large binaries by default
+*.pt
+*.pth
+*.gguf
+*.safetensors
+*.onnx
+*.ckpt
+*.bin
+sample_models/*
+
+# Keep only the 3 small sample models tracked in Git (~12 MB total)
+!sample_models/
+!sample_models/sample_1.gguf
+!sample_models/sample_2.pt
+!sample_models/sample_3.pt
+
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# OS / Environment
+.DS_Store
+.env

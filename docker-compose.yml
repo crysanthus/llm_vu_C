@@ -1,0 +1,54 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    image: neuromap-3d-backend:latest
+    container_name: neuromap-backend
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    restart: unless-stopped
+    environment:
+      MODELS_DIR: /models
+      EXTRA_MODELS_DIRS: ${EXTRA_MODELS_DIRS:-}
+    ports:
+      - "${BACKEND_PORT:-8010}:8010"
+    volumes:
+      - ${MODELS_DIR_HOST:-./sample_models}:/models
+      # Optional: uncomment to auto-discover checkpoints from another host folder (e.g. urollm)
+      # - /opt/autoslab-ai/struct_cad_ai/checkpoints:/external_models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 5s
+    networks:
+      - neuromap-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: neuromap-3d-frontend:latest
+    container_name: neuromap-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/api/health >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+      start_period: 5s
+    networks:
+      - neuromap-net
+
+networks:
+  neuromap-net:
+    driver: bridge

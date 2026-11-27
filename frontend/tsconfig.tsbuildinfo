@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/FileLoaderDialog.tsx","./src/components/InspectorPanel.tsx","./src/components/NeuronLattice3D.tsx","./src/components/Scene3D.tsx","./src/components/WeightTerrain3D.tsx","./src/components/WeightVisualizer.tsx"],"version":"5.9.3"}
